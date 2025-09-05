@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金山一日遊 | 互動行程表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .timeline-item-content {
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        }
+        .timeline-item.active .timeline-item-content {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            border-color: #0d9488;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-teal-800">沈澱心靈金山法鼓山</br>​泡湯一日遊美食饗宴</h1>
+            <p class="text-lg md:text-xl text-stone-600 mt-2">9月30日（二）| 行程總覽</p>
+            <!-- <div class="mt-4 inline-flex items-center bg-amber-100 text-amber-800 rounded-full px-4 py-2 text-sm font-medium">
+                <span class="mr-2">集合地點:</span>
+                臺北市信義區吳興街252號（臺北醫學大學附設醫院）上午5:50出發
+            </div> -->
+        </header>
+
+        <section id="summary" class="mb-12">
+            <h2 class="text-2xl font-bold text-center text-teal-700 mb-2">北醫大練功場敬邀</h2>
+            <p class="text-center text-stone-600 max-w-2xl mx-auto mb-6">
+                ​誠摯邀請您，參加我們特別規劃的一日遊覽車之旅！</br>​我們將帶您乘坐舒適一排三人座的遊覽車，遠離城市的喧囂，</br>前往美麗的沈澱心靈景點，並在旅程中為您安排泡湯行程及準備豐盛美味蕾饗宴。
+            </p>
+
+            <div class="max-w-2xl mx-auto mt-8 bg-teal-50/50 p-6 rounded-xl border border-teal-200">
+                <h3 class="text-xl font-bold text-teal-800 mb-4 text-center">詳細資訊</h3>
+                <div class="space-y-3 text-stone-700 text-left">
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">集合地點：</strong> 臺北市信義區吳興街 252 號（臺北醫學大學附設醫院）</p>
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">集合時間：</strong> 上午 5:50 出發</p>
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">結束時間：</strong> 預計 16:30 返回北醫出發點</p>
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">餐食內容：</strong> 萬里在地特色風味海鮮大餐（素食以特級套餐供應）</p>
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">報名費用：</strong> 1200 元</br></span>（包含早餐素包、豆漿、礦泉水及旅遊平安保險，家屬費用相同）</p>
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">報名日期：</strong> 即日起至 9 月 9 日截止報名</p>
+                    <p><strong class="font-semibold text-teal-700 w-24 inline-block">聯絡人：</strong> 陳正楠班長</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2 class="text-2xl font-bold text-center text-teal-700 mb-8">詳細流程</h2>
+            <div id="timeline-container" class="relative max-w-3xl mx-auto border-l-2 border-stone-300 pl-6 md:pl-8">
+                </div>
+        </section>
+
+        <footer class="text-center mt-12 pt-8 border-t border-stone-200">
+            <div class="text-2xl font-bold text-teal-800 mb-2">深深的期待與您一同創造美好回憶！</div>
+        </footer>
+    </div>
+
+    <script>
+        const itineraryData = [
+            {
+                time: "06:40 - 06:50",
+                title: "獅子公園 (Lion Park)",
+                icon: "🏞️",
+                category: "自然景觀",
+                duration: 10,
+                description: "欣賞海邊風景，近距離感受一望無際的蔚藍大海。此處能遠眺野柳岬、基隆嶼和進出基隆港的船隻，讓您盡情享受北海岸的自然之美。",
+                mapLink: "https://maps.app.goo.gl/k1FLVao2fXojvuqP7"
+            },
+            {
+                time: "07:00 - 07:10",
+                title: "國聖涼亭",
+                icon: "📸",
+                category: "自然景觀",
+                duration: 10,
+                description: "停車場入口風景優美，是遠眺金山燭台雙嶼和基隆嶼的絕佳拍照地點！",
+                mapLink: null
+            },
+            {
+                time: "07:20 - 07:40",
+                title: "大鵬足湯公園",
+                icon: "♨️",
+                category: "溫泉休憩",
+                duration: 20,
+                description: "稍作停留，在這裡暖暖腳，並設有洗手間方便使用。",
+                mapLink: "https://maps.app.goo.gl/cP3YF8QGZbuemZbr8"
+            },
+            {
+                time: "08:00 - 08:15",
+                title: "中角灣衝浪中心",
+                icon: "🌊",
+                category: "自然景觀",
+                duration: 15,
+                description: "停留欣賞美麗的海水浴場，此處也方便拍照及使用洗手間。",
+                mapLink: "https://maps.app.goo.gl/v2ibSNydKbDGiVQo9"
+            },
+            {
+                time: "08:40 - 10:00",
+                title: "法鼓山世界佛教教育園區",
+                icon: "🏛️",
+                category: "自然景觀",
+                duration: 80,
+                description: "抵達停車場後搭乘免費接駁車參觀。法鼓山將自然景觀、簡約建築與心靈意境完美融合，營造出寧靜莊嚴的氛圍，是一趟身心靈的沉澱之旅。",
+                mapLink: "https://maps.app.goo.gl/MnHpfDCjkE3JZPPW9"
+            },
+            {
+                time: "10:00 - 11:30",
+                title: "尖兵清水溫泉宅",
+                icon: "♨️",
+                category: "溫泉休憩",
+                duration: 90,
+                description: "參觀溫泉宅邸，1樓大廳提供足浴。如需體驗大眾池泡湯，可舒緩筋絡養生！<br><strong class='text-amber-700'>請注意：需自備毛巾及泳衣。</strong>",
+                mapLink: "https://maps.app.goo.gl/MZQn9LQuGUCVRTHj8"
+            },
+            {
+                time: "12:00 - 14:00",
+                title: "昶帝嶺餐廳 (午餐)",
+                icon: "🍽️",
+                category: "午餐時光",
+                duration: 120,
+                description: "享用萬里在地特色風味海鮮大餐。（素食以特級套餐供應）<br><strong class='text-amber-700'>素食以500元之套餐方式供應。</strong>",
+                mapLink: "https://maps.app.goo.gl/TvVQmnXSUkgbxvWN9"
+            },
+            {
+                time: "14:30 - 15:50",
+                title: "情人湖公園",
+                icon: "🌳",
+                category: "自然景觀",
+                duration: 80,
+                description: "位於山間地區，入口處有古董老火車可供欣賞。整座公園擁有優美的森林和湖畔步道，是個值得放鬆心情、享受風景的好去處。",
+                mapLink: "https://maps.app.goo.gl/nHhZ1RmmHqQdYWHk6"
+            }
+        ];
+
+        window.onload = function() {
+            renderTimeline();
+            // The chart rendering function is kept in case you want to add a canvas element with id="timeAllocationChart" later.
+            // renderChart(); 
+        };
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            itineraryData.forEach((item, index) => {
+                const mapButton = item.mapLink 
+                    ? `<a href="${item.mapLink}" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 bg-teal-600 text-white font-semibold px-4 py-2 rounded-full hover:bg-teal-700 transition-colors text-sm">📍 在地圖上查看</a>`
+                    : '';
+
+                const timelineItem = `
+                    <div class="timeline-item mb-8" data-index="${index}">
+                        <div class="absolute -left-[46px] md:-left-[50px] mt-1.5 w-6 h-6 bg-stone-50 border-4 border-teal-600 rounded-full flex items-center justify-center text-sm">
+                            ${item.icon}
+                        </div>
+                        <div class="timeline-item-content bg-white rounded-lg p-5 border-2 border-transparent">
+                            <p class="text-sm font-semibold text-teal-700">${item.time}</p>
+                            <h3 class="text-xl font-bold my-1">${item.title}</h3>
+                            <p class="text-stone-600 leading-relaxed">${item.description}</p>
+                            ${mapButton}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += timelineItem;
+            });
+            
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.timeline-item').forEach(el => el.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+        }
+        
+
+    </script>
+</body>
+</html>
