@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【沉澱心靈金山法鼓山一日遊】邀請函</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/6a9e57b773.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #345B63;
+            --secondary-color: #6096B4;
+            --background-color: #F8F9FA;
+            --card-bg-color: #FFFFFF;
+            --text-color: #333;
+            --light-text-color: #666;
+            --accent-color: #D4AF37;
+            --border-radius: 12px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .invitation-text {
+            background-color: var(--card-bg-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .invitation-text h2 {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-top: 0;
+        }
+
+        .invitation-text p {
+            font-size: 1.1em;
+            color: var(--light-text-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        h2.section-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card .icon {
+            font-size: 2em;
+            color: var(--secondary-color);
+            width: 50px;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--light-text-color);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #e0e0e0;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 50px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 50px;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            content: '';
+            position: absolute;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background-color: var(--card-bg-color);
+            border: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -9px;
+            transform: translateX(50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -9px;
+            transform: translateX(-50%);
+        }
+
+        .timeline-content {
+            background-color: var(--card-bg-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-weight: 500;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-description {
+            color: var(--light-text-color);
+            font-size: 0.95em;
+        }
+        
+        .notes-section {
+            background-color: #fffaf0;
+            border-left: 5px solid var(--accent-color);
+            padding: 25px;
+            margin: 40px auto;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .notes-section h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        footer h3 {
+            margin: 0 0 10px 0;
+            font-weight: 500;
+        }
+        
+        footer p {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .timeline::before {
+                left: 9px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left !important;
+            }
+            .timeline-item:nth-child(odd) {
+                left: 0;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            .timeline-dot {
+                left: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>沉澱心靈 金山法鼓山一日遊</h1>
+        <p class="subtitle">泡湯・美食・心靈饗宴</p>
+    </header>
+
+    <div class="container">
+        <section class="invitation-text">
+            <h2>誠摯的邀請</h2>
+            <p>親愛的師兄師姐及貴賓們，讓我們一同乘坐舒適的遊覽車，暫離城市喧囂，前往法鼓山體驗心靈的寧靜，享受溫泉泡湯的舒活，並品嚐萬里在地特色的海鮮美食。期待與您共度這趟身心富足的美好旅程。</p>
+        </section>
+
+        <h2 class="section-title">活動資訊總覽</h2>
+        <section class="details-grid">
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-calendar-days"></i></div>
+                <div class="content">
+                    <h3>活動日期</h3>
+                    <p>9月 30日 (星期二)</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-clock"></i></div>
+                <div class="content">
+                    <h3>集合時間</h3>
+                    <p>上午 05:50 準時出發</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-map-marker-alt"></i></div>
+                <div class="content">
+                    <h3>集合地點</h3>
+                    <p>臺北醫學大學附設醫院</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                <div class="content">
+                    <h3>報名費用</h3>
+                    <p>新台幣 1200元 / 人</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-edit"></i></div>
+                <div class="content">
+                    <h3>報名截止</h3>
+                    <p>即日起至 9月 9日 (重陽節)</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-user"></i></div>
+                <div class="content">
+                    <h3>聯絡窗口</h3>
+                    <p>陳正楠 班長</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="notes-section">
+            <h3><i class="fa-solid fa-circle-info"></i> 重要提醒</h3>
+            <ul>
+                <li>泡湯行程，請務必<strong>自備毛巾及泳衣</strong>。</li>
+                <li>費用包含早餐、午餐、車資、礦泉水及旅遊平安險。</li>
+                <li>素食者將提供特級套餐 (500元/人)，請於報名時告知。</li>
+            </ul>
+        </section>
+
+        <h2 class="section-title">精彩行程規劃</h2>
+        <section class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">05:50</div>
+                    <div class="timeline-title">集合出發</div>
+                    <p class="timeline-description">於臺北醫學大學附設醫院集合，開啟美好的一天。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">06:40 - 08:15</div>
+                    <div class="timeline-title">北海岸晨光巡禮</div>
+                    <p class="timeline-description">沿途欣賞獅子公園、國聖涼亭、中角灣等壯麗海景。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">08:40 - 10:00</div>
+                    <div class="timeline-title">心靈聖地 — 金山法鼓山</div>
+                    <p class="timeline-description">參訪莊嚴建築與自然造景，享受身心靈的沉澱。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">10:00 - 11:30</div>
+                    <div class="timeline-title">溫泉舒活 — 尖兵溱水</div>
+                    <p class="timeline-description">於頂樓大眾池享受溫泉，舒緩筋絡，或於一樓體驗足浴。</p>
+                </div>
+            </div>
+             <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">12:00 - 14:00</div>
+                    <div class="timeline-title">美食饗宴 — 昶帝嶺餐廳</div>
+                    <p class="timeline-description">品嚐豐盛道地的萬里海鮮合菜午膳，補充能量。</p>
+                </div>
+            </div>
+             <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">14:30 - 15:50</div>
+                    <div class="timeline-title">湖畔漫遊 — 情人湖公園</div>
+                    <p class="timeline-description">在山間靜謐的公園中漫步，享受森林與湖畔的悠閒時光。</p>
+                </div>
+            </div>
+             <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">16:30</div>
+                    <div class="timeline-title">快樂賦歸</div>
+                    <p class="timeline-description">預計抵達臺北醫學大學，圓滿結束愉快的旅程。</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <h3>北醫大練功場 敬邀</h3>
+        <p>期待與您共創美好回憶！</p>
+    </footer>
+
+</body>
+</html>
